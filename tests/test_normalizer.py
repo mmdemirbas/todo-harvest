@@ -52,7 +52,7 @@ class TestDispatch:
 class TestNormalizeJira:
     @pytest.fixture
     def issues(self):
-        with open(FIXTURES_DIR / "jira_issues.json") as f:
+        with open(FIXTURES_DIR / "jira_issues.json", encoding="utf-8") as f:
             return json.load(f)["issues"]
 
     def test_id_format(self, issues):
@@ -318,7 +318,7 @@ class TestJiraCategory:
 class TestNormalizeNotion:
     @pytest.fixture
     def pages(self):
-        with open(FIXTURES_DIR / "notion_pages.json") as f:
+        with open(FIXTURES_DIR / "notion_pages.json", encoding="utf-8") as f:
             data = json.load(f)
         pages = data["results"]
         for p in pages:
@@ -526,7 +526,7 @@ class TestNotionHelpers:
 class TestNormalizeMstodo:
     @pytest.fixture
     def tasks(self):
-        with open(FIXTURES_DIR / "mstodo_tasks.json") as f:
+        with open(FIXTURES_DIR / "mstodo_tasks.json", encoding="utf-8") as f:
             data = json.load(f)
         tasks = data["value"]
         for t in tasks:
@@ -1018,18 +1018,18 @@ class TestUnifiedSchema:
     def sample(self, request):
         source = request.param
         if source == "vikunja":
-            with open(FIXTURES_DIR / "vikunja_tasks.json") as f:
+            with open(FIXTURES_DIR / "vikunja_tasks.json", encoding="utf-8") as f:
                 raw = json.load(f)[0]
         elif source == "jira":
-            with open(FIXTURES_DIR / "jira_issues.json") as f:
+            with open(FIXTURES_DIR / "jira_issues.json", encoding="utf-8") as f:
                 raw = json.load(f)["issues"][0]
         elif source == "notion":
-            with open(FIXTURES_DIR / "notion_pages.json") as f:
+            with open(FIXTURES_DIR / "notion_pages.json", encoding="utf-8") as f:
                 raw = json.load(f)["results"][0]
             raw["_database_id"] = "db-1"
             raw["_database_title"] = "Board"
         elif source == "plane":
-            with open(FIXTURES_DIR / "plane_issues.json") as f:
+            with open(FIXTURES_DIR / "plane_issues.json", encoding="utf-8") as f:
                 raw = json.load(f)["results"][0]
             # plane.pull augments raw with these underscore-prefixed keys
             # before normalize sees them
@@ -1041,7 +1041,7 @@ class TestUnifiedSchema:
             raw["_workspace_slug"] = "ws"
             raw["_base_url"] = "https://plane.example"
         else:
-            with open(FIXTURES_DIR / "mstodo_tasks.json") as f:
+            with open(FIXTURES_DIR / "mstodo_tasks.json", encoding="utf-8") as f:
                 raw = json.load(f)["value"][0]
             raw["_list_id"] = "l1"
             raw["_list_name"] = "List"

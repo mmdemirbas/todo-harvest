@@ -26,13 +26,13 @@ NOTION_CONFIG = {
 
 @pytest.fixture
 def db_fixture():
-    with open(FIXTURES_DIR / "notion_database.json") as f:
+    with open(FIXTURES_DIR / "notion_database.json", encoding="utf-8") as f:
         return json.load(f)
 
 
 @pytest.fixture
 def pages_fixture():
-    with open(FIXTURES_DIR / "notion_pages.json") as f:
+    with open(FIXTURES_DIR / "notion_pages.json", encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -36,22 +36,22 @@ PLANE_CONFIG = {
 
 @pytest.fixture
 def projects_fixture():
-    return json.loads((FIXTURES_DIR / "plane_projects.json").read_text())
+    return json.loads((FIXTURES_DIR / "plane_projects.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
 def states_fixture():
-    return json.loads((FIXTURES_DIR / "plane_states.json").read_text())
+    return json.loads((FIXTURES_DIR / "plane_states.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
 def labels_fixture():
-    return json.loads((FIXTURES_DIR / "plane_labels.json").read_text())
+    return json.loads((FIXTURES_DIR / "plane_labels.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
 def issues_fixture():
-    return json.loads((FIXTURES_DIR / "plane_issues.json").read_text())
+    return json.loads((FIXTURES_DIR / "plane_issues.json").read_text(encoding="utf-8"))
 
 
 def _mock_project_endpoints(project_id: str, states_fx, labels_fx, issues_fx):

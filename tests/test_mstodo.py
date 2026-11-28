@@ -33,13 +33,13 @@ MSFTODO_CONFIG = {
 
 @pytest.fixture
 def lists_fixture():
-    with open(FIXTURES_DIR / "mstodo_lists.json") as f:
+    with open(FIXTURES_DIR / "mstodo_lists.json", encoding="utf-8") as f:
         return json.load(f)
 
 
 @pytest.fixture
 def tasks_fixture():
-    with open(FIXTURES_DIR / "mstodo_tasks.json") as f:
+    with open(FIXTURES_DIR / "mstodo_tasks.json", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -179,10 +179,14 @@ class TestSaveCache:
         mock_cache.has_state_changed = True
         mock_cache.serialize.return_value = "{}"
 
-        _save_cache(mock_cache, cache_path)
+        with patch("src.sources.mstodo.os.chmod", wraps=os.chmod) as chmod:
+            _save_cache(mock_cache, cache_path)
 
-        mode = os.stat(cache_path).st_mode & 0o777
-        assert mode == 0o600
+        # Owner-only is requested everywhere. Only POSIX has mode bits that
+        # can show it took effect; on Windows the profile's ACL protects the file.
+        assert [c.args[1] for c in chmod.call_args_list] == [0o600]
+        if os.name == "posix":
+            assert os.stat(cache_path).st_mode & 0o777 == 0o600
 
     def test_no_write_when_cache_unchanged(self, tmp_path):
         cache_path = tmp_path / "cache.json"
@@ -428,7 +432,7 @@ class TestPullWithConsole:
 class TestCachePath:
     def test_get_cache_path_returns_xdg_location(self):
         path = _get_cache_path()
-        assert str(path).endswith(".config/todo-harvest/msal_cache.json")
+        assert path.parts[-3:] == (".config", "todo-harvest", "msal_cache.json")
 
 
 class TestFixtureData:

@@ -40,8 +40,10 @@ mstodo:
   client_id: "test-client-id"
   tenant_id: "consumers"
 """.format(
-        output_dir=str(tmp_path / "output"),
-        db_path=str(tmp_path / "mapping.db"),
+        # Forward slashes: in a double-quoted YAML string a Windows "\U..."
+        # is an escape sequence.
+        output_dir=(tmp_path / "output").as_posix(),
+        db_path=(tmp_path / "mapping.db").as_posix(),
     ))
     return cfg
 
@@ -201,7 +203,7 @@ jira:
   base_url: "https://test.atlassian.net"
   email: ""
   api_token: "valid-token"
-""".format(out=str(tmp_path / "output"), db=str(tmp_path / "test.db")))
+""".format(out=(tmp_path / "output").as_posix(), db=(tmp_path / "test.db").as_posix()))
         result = main(["--config", str(cfg), "pull", "jira"])
         assert result == 1
 

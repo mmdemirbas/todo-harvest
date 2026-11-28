@@ -34,13 +34,13 @@ VIKUNJA_CONFIG = {
 
 @pytest.fixture
 def tasks_fixture():
-    with open(FIXTURES_DIR / "vikunja_tasks.json") as f:
+    with open(FIXTURES_DIR / "vikunja_tasks.json", encoding="utf-8") as f:
         return json.load(f)
 
 
 @pytest.fixture
 def projects_fixture():
-    with open(FIXTURES_DIR / "vikunja_projects.json") as f:
+    with open(FIXTURES_DIR / "vikunja_projects.json", encoding="utf-8") as f:
         return json.load(f)
 
 

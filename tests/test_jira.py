@@ -28,7 +28,7 @@ JIRA_CONFIG = {
 
 @pytest.fixture
 def jira_fixture():
-    with open(FIXTURES_DIR / "jira_issues.json") as f:
+    with open(FIXTURES_DIR / "jira_issues.json", encoding="utf-8") as f:
         return json.load(f)
 
 
