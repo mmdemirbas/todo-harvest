@@ -360,7 +360,11 @@ class TestExport:
 
     def test_export_filesystem_error(self, config_file, mock_sources, tmp_path):
         main(["--config", str(config_file), "pull", "jira"])
-        result = main(["--config", str(config_file), "export", "--output-dir", "/nonexistent/path"])
+        # A directory cannot be made under a file, on any platform. A path such as
+        # "/nonexistent/path" is creatable on a Windows runner.
+        blocker = tmp_path / "blocker"
+        blocker.write_text("")
+        result = main(["--config", str(config_file), "export", "--output-dir", str(blocker / "out")])
         assert result == 1
 
 
