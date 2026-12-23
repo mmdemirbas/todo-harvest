@@ -53,6 +53,7 @@ cp config.example.yaml config.yaml    # fill in the services you use
 | `./ctl export [--output-dir DIR]` | no | Snapshot local state to JSON and CSV |
 | `./ctl help [command]` | no | Grouped overview, or one command in detail |
 | `./ctl test` | no | Tests with a coverage report |
+| `./ctl verify` | no | `ajans.toml` checked against `ctl`, then the tests |
 
 ## How it works
 

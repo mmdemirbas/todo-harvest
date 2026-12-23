@@ -127,6 +127,24 @@ op_test() {
     exec "$PYTHON" -m pytest --cov=src --cov-report=term-missing "$@"
 }
 
+# What the ajans board runs before a card goes to review: the manifest check and
+# the test suite. It runs itself again inside one of the machine's heavy-run
+# slots, weight 1 since pytest is one process (ajans/docs/project-contract.md).
+# ajans is optional: it is looked for beside the main checkout, which git names
+# from a worktree too, and without it verify runs ungated.
+op_verify() {
+    no_cli_opts verify
+    if [[ -z "${AJANS_HEAVY_GATED:-}" ]]; then
+        local git_dir heavy=""
+        git_dir="$(git -C "$SCRIPT_DIR" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || git_dir=""
+        [[ -n "$git_dir" ]] && heavy="${git_dir%/*}/../ajans/scripts/heavy-run"
+        [[ -x "$heavy" ]] && exec "$heavy" --weight 1 -- "$SCRIPT_DIR/ctl" verify
+        echo "! ajans is not beside this checkout: verify runs without a heavy-run slot" >&2
+    fi
+    "$SCRIPT_DIR/ctl" --check
+    "$SCRIPT_DIR/ctl" test
+}
+
 # use_venv only rebuilds a venv that does not run. This forces it, which is
 # what you want after editing requirements.
 op_setup() {

@@ -1,14 +1,18 @@
 #:schema ../ajans/schema/project-2.schema.json
 contract = 2
 
-# Each operation is an op_ function in ctl. The verbs other than test and setup
-# are the CLI's own (src/main.py); tests/test_ctl.py holds the three to one set.
+# Each operation is an op_ function in ctl. The verbs other than test, verify
+# and setup are the CLI's own (src/main.py); tests/test_ctl.py holds the three to one set.
 
 [verbs]
 inspect = "Inspect local data without hitting any service"
 
 [operations.test]
 summary = "Run the test suite with coverage"
+
+# What the ajans board runs before a card goes to review.
+[operations.verify]
+summary = "Check ajans.toml against ctl, then run the test suite"
 
 [operations.setup]
 summary = "Rebuild the virtual environment from requirements"

@@ -23,7 +23,7 @@ from src.sources import REGISTRY
 ROOT = Path(__file__).resolve().parents[1]
 
 # Operations the driver does by itself, with no CLI command behind them.
-SHELL_ONLY = {"test", "setup"}
+SHELL_ONLY = {"test", "verify", "setup"}
 
 
 def _operations() -> set[str]:
@@ -152,6 +152,7 @@ def test_leading_options_reach_the_cli(ctl_copy, args, cli_args):
         (["--config"], "--config"),
         (["--config", "other.yaml", "test"], "'test'"),
         (["--version", "setup"], "'setup'"),
+        (["--version", "verify"], "'verify'"),
     ],
 )
 def test_an_option_with_nowhere_to_go_is_refused(ctl_copy, args, message):
